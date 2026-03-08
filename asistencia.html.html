@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control de Asistencia</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+margin:0;
+text-align:center;
+}
+
+header{
+background:#1e293b;
+padding:20px;
+font-size:22px;
+font-weight:bold;
+}
+
+.container{
+padding:20px;
+}
+
+input{
+width:70%;
+padding:12px;
+border-radius:10px;
+border:none;
+margin:10px;
+font-size:16px;
+}
+
+button{
+padding:10px 14px;
+border:none;
+border-radius:8px;
+font-size:14px;
+margin:3px;
+}
+
+.agregar{
+background:#3b82f6;
+color:white;
+}
+
+.presente{
+background:#22c55e;
+color:white;
+}
+
+.tarde{
+background:#f59e0b;
+color:white;
+}
+
+.falta{
+background:#ef4444;
+color:white;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+background:#1e293b;
+border-radius:10px;
+overflow:hidden;
+}
+
+th{
+background:#334155;
+padding:12px;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #475569;
+}
+
+.estado{
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+📋 Control de Asistencia
+</header>
+
+<div class="container">
+
+<input id="nombre" placeholder="Nombre del alumno">
+
+<br>
+
+<button class="agregar" onclick="agregar()">Agregar alumno</button>
+
+<table id="tabla">
+
+<tr>
+<th>Alumno</th>
+<th>Estado</th>
+<th>Acciones</th>
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+function agregar(){
+
+let nombre=document.getElementById("nombre").value;
+
+if(nombre==""){
+alert("Escribe el nombre del alumno");
+return;
+}
+
+let tabla=document.getElementById("tabla");
+
+let fila=tabla.insertRow();
+
+fila.insertCell(0).innerHTML=nombre;
+
+fila.insertCell(1).innerHTML="<span class='estado'>Sin marcar</span>";
+
+fila.insertCell(2).innerHTML=
+'<button class="presente" onclick="estado(this,`Presente`)">✔</button>'+
+'<button class="tarde" onclick="estado(this,`Tarde`)">⏰</button>'+
+'<button class="falta" onclick="estado(this,`Falta`)">✖</button>';
+
+document.getElementById("nombre").value="";
+
+}
+
+function estado(btn,valor){
+
+let fila=btn.parentNode.parentNode;
+
+fila.cells[1].innerHTML="<span class='estado'>"+valor+"</span>";
+
+}
+
+</script>
+
+</body>
+</html>
